@@ -4,9 +4,9 @@ The full repository instructions are in [CLAUDE.md](CLAUDE.md). This file repeat
 
 ## Status
 
-Nothing is implemented. The repository holds the plan (`docs/PROJECT-PLAN.md`), the delivery tooling and the backlog (epic #1). Python is installed on the owner's PC, so every command runs locally and in CI; record both. The plan targets a local Linux filesystem (hard links, directory sync): CI runs the filesystem tests on Linux, and the capability check fails closed where they are missing.
+Only the scaffold exists, with no product behaviour. The repository holds the plan (`docs/PROJECT-PLAN.md`), the delivery tooling, the backlog (epic #1) and a runnable scaffold. Python is installed on the owner's PC, so every command runs locally and in CI; record both. The plan targets a local Linux filesystem (hard links, directory sync): CI runs the filesystem tests on Linux, and the capability check fails closed where they are missing.
 
-## Commands (planned; the scaffold makes the first ones real)
+## Commands (real (scaffold): tests and --help; planned: seed and serve)
 
 ```
 python -m unittest discover -s tests

@@ -6,7 +6,7 @@ Working instructions for this repository. Read this file first, then the documen
 
 An offline workbench for an organizer who renames a small staged set of synthetic files with a repeatable rule: save a rule version in Chrome, preview every target name and collision, confirm the exact plan, apply it through a journal, resume an interrupted job after a restart, undo the latest batch and export a proof report. Python 3.12 standard library and SQLite, `127.0.0.1` only, one application-created demo workspace, synthetic files.
 
-**Nothing is implemented yet.** The repository holds the plan, the delivery tooling and the backlog in epic #1. Commands marked planned below do not work yet. Do not describe a planned thing as working, and do not claim a passing baseline: there is none.
+**Only the scaffold exists, with no product behaviour.** The repository holds the plan, the delivery tooling, the backlog in epic #1 and a runnable scaffold (layout, smoke tests, CI). Commands marked planned below do not work yet. Do not describe a planned thing as working.
 
 ## Sources of truth
 
@@ -19,7 +19,7 @@ An offline workbench for an organizer who renames a small staged set of syntheti
 | Project subagents, origin and local changes | [.claude/agency-agents/README.md](.claude/agency-agents/README.md) |
 | Ticket workflow and the step at which each role runs | [.claude/skills/implement-ticket/SKILL.md](.claude/skills/implement-ticket/SKILL.md), section "Agent roles" below |
 | How a ticket goes from the queue to a merged pull request, who may do what | "Delivery workflow" and "Merge rule" below |
-| UI and copy rules | [docs/ui-quality.md](docs/ui-quality.md) |
+| UI and copy rules, design tokens | [docs/ui-quality.md](docs/ui-quality.md), [docs/design-tokens.md](docs/design-tokens.md) |
 | Decisions the owner made, with dates | [docs/owner-decisions.md](docs/owner-decisions.md) |
 
 The plan wins for product design; the epic and tickets win for order and scope. A ticket that changes a contract fixes the plan in the same pull request.
@@ -40,8 +40,8 @@ Python 3.12 or 3.13 on Linux. No install step is needed.
 
 | Purpose | Command | Status |
 |---|---|---|
-| Tests | `python -m unittest discover -s tests` | planned: real with the scaffold |
-| Help and version | `python -m batch_rename --help` | planned: real with the scaffold |
+| Tests | `python -m unittest discover -s tests` | real (scaffold) |
+| Help and version | `python -m batch_rename --help` | real (scaffold) |
 | Seed the demo workspace | `python -m batch_rename seed --workspace ./workspace` | planned: #2 |
 | Run the app | `python -m batch_rename serve --workspace ./workspace --port 8768` | planned: #2 and #6 |
 
@@ -54,10 +54,10 @@ The planned module map is in [docs/architecture.md](docs/architecture.md). Invar
 - Names are 1 to 120 ASCII bytes from letters, digits, dot, underscore and hyphen, with an alphanumeric start and no trailing dot. Projected names are compared with an ASCII case-fold key. A collection whose raw names already collide under that key cannot be changed.
 - Four operations only: literal prefix, literal substring replacement, ASCII case, zero-padded sequence. The last extension is kept exactly; the sequence takes explicit ascending or descending order, start 0 to 999999, width 1 to 6, and a final counter that fits the width. Rule versions are immutable.
 - Each selected row is changed, unchanged or blocked; unchanged files still hold their projected names. A blocked row has one reason: `target_exists`, `duplicate_target` or `case_collision`, with affected IDs in stable order. A plan with no changed row cannot be applied.
-- The plan fingerprint is the SHA-256 of the compact canonical ASCII JSON of schema version, stable revision, full inventory entries, selected IDs, rule version and projected rows, with sorted keys and no timestamps. The server recomputes it under the mutation lock; a stale revision or fingerprint returns a typed conflict and creates no job.
+- The plan fingerprint is the SHA-256 of the compact canonical ASCII JSON of schema version, stable revision, full inventory entries, selected IDs, rule version and parameters, and projected rows with reasons, with sorted keys and no timestamps. The server recomputes it under the mutation lock; a stale revision or fingerprint returns a typed conflict and creates no job.
 - A pending immutable job is committed durably before any name changes. Phase one moves every changed source into a deterministic staging slot, phase two moves slots to final names, in increasing logical ID order. Each move records its intent first, uses an atomic no-clobber hard link, verifies device, inode and hash, syncs directories, then unlinks the old name. A failed link keeps the source and blocks the job.
 - Recovery needs user confirmation, resumes the same job without changing its targets, and acts only on the four observed old and new name states in the plan; any other state blocks the job, names the step and preserves both entries. A blocked job allows no further mutation.
-- A completed apply raises the revision exactly once together with its audit result, and a finalization retry never assigns a second revision. Undo is a recorded inverse plan through the same executor, allowed only for the latest eligible apply with the exact post-apply inventory and no unresolved job.
+- A completed apply raises the revision exactly once together with its audit result, and a finalization retry never assigns a second revision. Undo is a recorded inverse plan through the same executor, allowed only for the latest eligible apply with the exact post-apply inventory, no intervening completed mutation and no unresolved job.
 - The server binds `127.0.0.1`, serves a fixed asset registry, keeps GET routes read-only, and requires the expected Origin, a JSON content type and a bounded body for every POST. An idempotency key belongs to the operation and body: the same pair returns the existing run, a changed body conflicts. One writer holds a process-lifetime workspace lock, and a second one reports that the workspace is in use.
 - File names are rendered with text nodes, never as HTML. Same-origin assets only, no telemetry. First-run text, flags and tests identify the collection as synthetic.
 - Apply and recovery work by keyboard. Row status is text, focus goes to the first blocking issue or the confirmation heading, progress has a polite live region and a persistent status view, and the apply and undo confirmations state the exact plan, move count and inventory.
@@ -144,7 +144,7 @@ How a ticket reaches `main`. Each piece is described in its own file; this part 
 - **Pull request:** [`.github/pull_request_template.md`](.github/pull_request_template.md). Tickets use [`.github/ISSUE_TEMPLATE/implementation-ticket.md`](.github/ISSUE_TEMPLATE/implementation-ticket.md).
 - **Labels:** `status:ready`, `status:blocked`, `status:in-progress`, `needs-decision`, `tracking` (parent container, never worked; its sub-issues are the work items).
 - **Changelog:** every ticket pull request adds one line under Unreleased in [CHANGELOG.md](CHANGELOG.md).
-- **UI and copy:** [docs/ui-quality.md](docs/ui-quality.md); the `ui-ux-pro-max` and `unslop` skills are in `.claude/skills/`.
+- **UI and copy:** [docs/ui-quality.md](docs/ui-quality.md); the `ui-ux-pro-max` and `unslop` skills are in `.claude/skills/`. Colours come from the shared design tokens in `batch_rename/static/tokens.css` ([docs/design-tokens.md](docs/design-tokens.md)); new UI adds no colour literals.
 - **Decisions:** [docs/owner-decisions.md](docs/owner-decisions.md). Security reports: [SECURITY.md](SECURITY.md).
 - **Merge and release:** an agent merges only what the merge rule above allows and asks the owner to review the rest. Only the owner releases ([docs/RELEASING.md](docs/RELEASING.md)).
 

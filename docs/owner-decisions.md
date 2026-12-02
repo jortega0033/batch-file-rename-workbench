@@ -18,6 +18,8 @@ The owner made decisions 1 to 10 and 12 for all repositories that get the SDLC k
 | 10 | Open decisions on tickets are settled with the ticket's stated default; where a ticket states none, the conservative option is taken and flagged in the issue. | decided by the owner | 2026-11-22 | The list below; the issues themselves |
 | 11 | Nothing is installed on the owner's PC for this project: Python is already there. No third-party Python package is used, in the application or in tests. | recommended by the orchestrator, following the plan ("Python 3 standard-library HTTP, SQLite, hashing, and filesystem modules", no runtime downloads) | 2026-12-02 | `CLAUDE.md` "Commands", `.github/workflows/ci.yml` |
 | 12 | The ten UI rules in `docs/ui-quality.md` are binding, and the `ui-ux-pro-max` and `unslop` skills are installed in the repository and used for UI work and for copy. | decided by the owner | 2026-11-22 | `docs/ui-quality.md`, `.claude/skills/` |
+| 13 | Visual system: the Pipenzo Flow look tokens. | decided by the owner | 2026-11-23 | `batch_rename/static/tokens.css`, `docs/design-tokens.md` |
+| 14 | Token rules 14-D1 to 14-D4. | 14-D1 use of yellow decided by the owner; how it is drawn, and 14-D2 to 14-D4, recommended by the orchestrator and adopted under the owner's delegation of 2026-11-23 | 2026-11-23 | `docs/design-tokens.md`; applied in UI tickets |
 
 ## Open ticket decisions settled by default (entry 10)
 
@@ -27,7 +29,7 @@ The plan leaves these open. Each is a recommendation by the orchestrator, adopte
 |---|---|---|
 | all | Python versions | 3.12 and 3.13 in CI; the code uses nothing newer than 3.12. The plan says only "Python 3". |
 | all | Ticket numbers | FR-01 to FR-06 of the plan are tickets #2 to #7 in that order. |
-| all | Platforms | Linux is the plan's target. The code is written for Linux hard-link and directory-sync semantics; where the startup capability check fails, the application refuses to start and says why. CI runs on ubuntu-latest only. |
+| all | Platforms | Linux is the plan's target. The code is written for Linux hard-link and directory-sync semantics; where the startup capability check fails, the application refuses to start and says why. CI runs the product tests on ubuntu-latest only; the hook self-test keeps Linux and Windows (entry 8). |
 | #2 | Package and workspace | Package `batch_rename`; seed with `python -m batch_rename seed --workspace <new dir>`. `--workspace` is required with no default, and the command refuses an existing directory. The plan asks for a "documented command" without naming it. |
 | #2 | Address | `http://127.0.0.1:8768`, changed with `--port`; the plan names only 127.0.0.1. |
 | #2 | Workspace layout | `collection/`, `staging/` and one SQLite file, named `control.sqlite3`, under the workspace root. The plan names `collection` and `staging` only. |

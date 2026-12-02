@@ -1,0 +1,9 @@
+[project]
+name = "batch-rename"
+version = "0.0.0"
+description = "Offline batch file rename workbench (scaffold)."
+requires-python = ">=3.12"
+dependencies = []
+
+[tool.setuptools]
+packages = ["batch_rename"]
