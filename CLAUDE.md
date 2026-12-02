@@ -6,7 +6,7 @@ Working instructions for this repository. Read this file first, then the documen
 
 An offline workbench for an organizer who renames a small staged set of synthetic files with a repeatable rule: save a rule version in Chrome, preview every target name and collision, confirm the exact plan, apply it through a journal, resume an interrupted job after a restart, undo the latest batch and export a proof report. Python 3.12 standard library and SQLite, `127.0.0.1` only, one application-created demo workspace, synthetic files.
 
-**Nothing is implemented yet.** The repository holds the plan, the delivery tooling and the backlog in epic #1. Commands marked planned below do not work yet. Do not describe a planned thing as working, and do not claim a passing baseline: there is none.
+**Only the scaffold exists, with no product behaviour.** The repository holds the plan, the delivery tooling, the backlog in epic #1 and a runnable scaffold (layout, smoke tests, CI). Commands marked planned below do not work yet. Do not describe a planned thing as working.
 
 ## Sources of truth
 
@@ -40,8 +40,8 @@ Python 3.12 or 3.13 on Linux. No install step is needed.
 
 | Purpose | Command | Status |
 |---|---|---|
-| Tests | `python -m unittest discover -s tests` | planned: real with the scaffold |
-| Help and version | `python -m batch_rename --help` | planned: real with the scaffold |
+| Tests | `python -m unittest discover -s tests` | real (scaffold) |
+| Help and version | `python -m batch_rename --help` | real (scaffold) |
 | Seed the demo workspace | `python -m batch_rename seed --workspace ./workspace` | planned: #2 |
 | Run the app | `python -m batch_rename serve --workspace ./workspace --port 8768` | planned: #2 and #6 |
 
