@@ -29,7 +29,7 @@ The plan leaves these open. Each is a recommendation by the orchestrator, adopte
 |---|---|---|
 | all | Python versions | 3.12 and 3.13 in CI; the code uses nothing newer than 3.12. The plan says only "Python 3". |
 | all | Ticket numbers | FR-01 to FR-06 of the plan are tickets #2 to #7 in that order. |
-| all | Platforms | Linux is the plan's target. The code is written for Linux hard-link and directory-sync semantics; where the startup capability check fails, the application refuses to start and says why. CI runs on ubuntu-latest only. |
+| all | Platforms | Linux is the plan's target. The code is written for Linux hard-link and directory-sync semantics; where the startup capability check fails, the application refuses to start and says why. CI runs the product tests on ubuntu-latest only; the hook self-test keeps Linux and Windows (entry 8). |
 | #2 | Package and workspace | Package `batch_rename`; seed with `python -m batch_rename seed --workspace <new dir>`. `--workspace` is required with no default, and the command refuses an existing directory. The plan asks for a "documented command" without naming it. |
 | #2 | Address | `http://127.0.0.1:8768`, changed with `--port`; the plan names only 127.0.0.1. |
 | #2 | Workspace layout | `collection/`, `staging/` and one SQLite file, named `control.sqlite3`, under the workspace root. The plan names `collection` and `staging` only. |

@@ -1,5 +1,4 @@
 import importlib
-import py_compile
 import subprocess
 import sys
 import unittest
@@ -20,7 +19,8 @@ class Smoke(unittest.TestCase):
                 importlib.import_module(f"batch_rename.{m}")
 
     def test_verify_fixtures_compiles(self):
-        py_compile.compile(str(ROOT / "tests" / "verify_fixtures.py"), doraise=True, cfile="/dev/null")
+        path = ROOT / "tests" / "verify_fixtures.py"
+        compile(path.read_text(encoding="utf-8"), str(path), "exec")  # syntax check only, writes no .pyc
 
     def test_help_and_version(self):
         self.assertEqual(run("--help").returncode, 0)
